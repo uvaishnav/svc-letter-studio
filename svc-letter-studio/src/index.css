@@ -46,8 +46,11 @@ body {
 
 #root {
   height: 100%;
-  height: -webkit-fill-available;
   height: 100dvh;
+  /* -webkit-fill-available AFTER 100dvh so it beats dvh on Safari/iOS.
+     In PWA standalone mode, dvh can report the wrong height (including
+     the home-indicator area). fill-available is more reliable on iOS. */
+  height: -webkit-fill-available;
   margin: 0;
   padding: 0;
 }

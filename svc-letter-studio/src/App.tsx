@@ -34,10 +34,8 @@ export default function App() {
   return (
     <div
       style={{
-        height: '100dvh',
-        // The CSS cascade in index.css (#root) already provides
-        // -webkit-fill-available as a fallback for devices that don't
-        // support dvh — no need to duplicate in inline styles.
+        // Height is handled by CSS cascade in index.css (#root) —
+        // -webkit-fill-available beats 100dvh on Safari for PWA.
         background: rootBg,
         display: 'flex',
         flexDirection: 'column',
