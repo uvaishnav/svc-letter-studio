@@ -34,17 +34,13 @@ export default function App() {
   return (
     <div
       style={{
-        // iOS PWA robust height: chain fallbacks so the viewport always fills
-        // the screen without overflow. -webkit-fill-available covers older iOS;
-        // 100dvh is the modern dynamic viewport height.
-        height: '100%',
-        height: '-webkit-fill-available',
         height: '100dvh',
+        // The CSS cascade in index.css (#root) already provides
+        // -webkit-fill-available as a fallback for devices that don't
+        // support dvh — no need to duplicate in inline styles.
         background: rootBg,
         display: 'flex',
         flexDirection: 'column',
-        // Safe area top handles status bar — use env() directly, it resolves
-        // correctly on modern iOS PWA from the first frame.
         paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
     >
