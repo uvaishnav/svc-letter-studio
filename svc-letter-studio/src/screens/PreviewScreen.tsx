@@ -118,47 +118,70 @@ export default function PreviewScreen({ navigate, state }: Props) {
   const isIOS = canShareFiles()
 
   return (
-    // No overflow or fixed height here — App.tsx scroll container handles scrolling.
-    // The iframe sits in normal page flow at 1684px so the outer scroll reaches page 2.
     <div
       className="flex flex-col"
       style={{ background: '#1C1C1E', paddingBottom: '24px' }}
     >
-      {/* ── Top bar ── */}
+      {/* ── Top bar — sticky within the outer scroll container ── */}
       <div
-        className="flex items-center gap-2 px-4 pt-12 pb-3"
-        style={{ background: '#1C1C1E', position: 'sticky', top: 0, zIndex: 10 }}
+        className="flex items-center gap-2 px-4"
+        style={{
+          paddingTop: '48px',
+          paddingBottom: '12px',
+          background: '#1C1C1E',
+          position: 'sticky',
+          top: 0,
+          zIndex: 10,
+        }}
       >
         {/* Edit toggle — left */}
         <button
           onClick={() => navigate(backTarget)}
-          className="font-montserrat text-sm font-bold px-3 py-2 rounded-xl"
           style={{
             background: 'rgba(200,169,106,0.15)',
             color:      '#C8A96A',
             border:     '1.5px solid rgba(200,169,106,0.4)',
             flexShrink: 0,
+            padding: '8px 12px',
+            borderRadius: '12px',
+            fontFamily: 'Montserrat, sans-serif',
+            fontSize: 13,
+            fontWeight: 700,
+            cursor: 'pointer',
+            touchAction: 'manipulation',
+            minHeight: 44,
+            display: 'flex',
+            alignItems: 'center',
           }}
         >
           ✏️ Edit
         </button>
 
-        {/* Badge — centre (auto-fills remaining space) */}
-        <div className="flex-1 flex justify-center">
+        {/* Badge — centre */}
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
           <ProviderBadge provider={state.aiProvider} />
         </div>
 
-        {/* Print icon button — right of badge */}
+        {/* Print icon button */}
         <button
           onClick={handlePrint}
           disabled={!ready || printing}
           title="Print"
-          className="font-montserrat text-sm font-bold px-3 py-2 rounded-xl"
           style={{
             background: ready ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.04)',
             color:      ready ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.3)',
             border:     '1.5px solid rgba(255,255,255,0.12)',
             flexShrink: 0,
+            padding: '8px 12px',
+            borderRadius: '12px',
+            fontFamily: 'Montserrat, sans-serif',
+            fontSize: 13,
+            fontWeight: 700,
+            cursor: ready ? 'pointer' : 'default',
+            touchAction: 'manipulation',
+            minHeight: 44,
+            display: 'flex',
+            alignItems: 'center',
           }}
         >
           {printing ? '…' : '🖨️'}
@@ -168,11 +191,21 @@ export default function PreviewScreen({ navigate, state }: Props) {
         <button
           onClick={handleShare}
           disabled={!ready || sharing}
-          className="font-montserrat text-sm font-bold px-4 py-2 rounded-xl"
           style={{
             background: ready ? 'var(--color-gold)' : 'rgba(200,169,106,0.3)',
             color:      '#fff',
             flexShrink: 0,
+            padding: '8px 14px',
+            borderRadius: '12px',
+            fontFamily: 'Montserrat, sans-serif',
+            fontSize: 13,
+            fontWeight: 700,
+            border: 'none',
+            cursor: ready ? 'pointer' : 'default',
+            touchAction: 'manipulation',
+            minHeight: 44,
+            display: 'flex',
+            alignItems: 'center',
           }}
         >
           {sharing
@@ -184,44 +217,54 @@ export default function PreviewScreen({ navigate, state }: Props) {
       </div>
 
       {/* ── PDF Preview area ── */}
-      <div className="px-3">
+      <div style={{ padding: '0 12px' }}>
         {instance.loading && (
-          <div className="flex flex-col items-center justify-center h-64 gap-4">
+          <div style={{
+            display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center',
+            height: 256, gap: 16,
+          }}>
             <div
-              className="w-10 h-10 rounded-full border-2 animate-spin"
-              style={{ borderColor: 'var(--color-gold)', borderTopColor: 'transparent' }}
+              style={{
+                width: 40, height: 40, borderRadius: '50%',
+                border: '2px solid var(--color-gold)',
+                borderTopColor: 'transparent',
+                animation: 'spin 0.8s linear infinite',
+              }}
             />
-            <p className="font-montserrat text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 14, color: 'rgba(255,255,255,0.5)' }}>
               Rendering PDF…
             </p>
           </div>
         )}
 
         {instance.error && (
-          <div className="flex flex-col items-center justify-center h-64 gap-3 text-center px-6">
-            <span className="text-3xl">⚠️</span>
-            <p className="font-montserrat text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          <div style={{
+            display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center',
+            height: 256, gap: 12, textAlign: 'center',
+            padding: '0 24px',
+          }}>
+            <span style={{ fontSize: 24 }}>⚠️</span>
+            <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>
               PDF rendering failed
             </p>
-            <p className="font-montserrat text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>
+            <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.35)' }}>
               {String(instance.error)}
             </p>
-            <p className="font-montserrat text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>
+            <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, color: 'rgba(255,255,255,0.35)' }}>
               Make sure font files exist in public/fonts/. See docs/FONTS.md for instructions.
             </p>
           </div>
         )}
 
-        {/* iframe sits in normal page flow — no scroll wrapper needed.
-            App.tsx's single scroll container scrolls this entire page,
-            which is how mobile Safari/Chrome correctly reveal page 2. */}
         {instance.url && !instance.error && (
           <iframe
             src={instance.url}
             title="Letter Preview"
             style={{
               width:        '100%',
-              height:       '1684px', // 2 × 842px A4 — scroll to reach page 2
+              height:       '1684px',
               border:       'none',
               borderRadius: '12px',
               background:   '#fff',
@@ -232,8 +275,13 @@ export default function PreviewScreen({ navigate, state }: Props) {
 
         {instance.url && !instance.error && (
           <p
-            className="text-center font-montserrat text-xs mt-3"
-            style={{ color: 'rgba(255,255,255,0.3)' }}
+            style={{
+              textAlign: 'center',
+              fontFamily: 'Montserrat, sans-serif',
+              fontSize: 12,
+              marginTop: 12,
+              color: 'rgba(255,255,255,0.3)',
+            }}
           >
             {isIOS
               ? 'Tap Share to AirDrop, save to Files, or print.'

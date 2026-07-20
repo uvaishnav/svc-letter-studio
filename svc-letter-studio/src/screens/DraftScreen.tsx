@@ -24,7 +24,7 @@ export default function DraftScreen({ navigate, state, updateBlock, updateEnvelo
   if (!draft) {
     return (
       <div style={{
-        minHeight: '100dvh', display: 'flex', flexDirection: 'column',
+        minHeight: '100%', display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center',
         background: 'var(--color-ivory)',
         fontFamily: 'Montserrat, sans-serif',
@@ -74,7 +74,7 @@ export default function DraftScreen({ navigate, state, updateBlock, updateEnvelo
 
   return (
     <div style={{
-      minHeight: '100dvh',
+      minHeight: '100%',
       background: 'var(--color-ivory)',
       display: 'flex',
       flexDirection: 'column',

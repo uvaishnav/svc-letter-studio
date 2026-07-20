@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "startup": {},
+  "skills": {
+    "preloaded": [
+      "autoplan",
+      "benchmark",
+      "brainstorm",
+      "design-consultation",
+      "benchmark-models",
+      "context-save",
+      "design-motion-principles",
+      "design-taste-frontend",
+      "graphify",
+      "high-end-visual-design",
+      "ios-design-review",
+      "impeccable",
+      "uipro"
+    ]
+  }
+}

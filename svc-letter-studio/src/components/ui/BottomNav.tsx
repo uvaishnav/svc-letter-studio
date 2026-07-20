@@ -72,14 +72,35 @@ function TabIcon({ tabKey, active }: { tabKey: Screen; active: boolean }) {
   return null
 }
 
+const tabBtnStyle: React.CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '5px',
+  padding: '4px 16px 0',
+  minWidth: 56,
+  minHeight: 44,
+  border: 'none',
+  background: 'none',
+  cursor: 'pointer',
+  touchAction: 'manipulation',
+  WebkitTapHighlightColor: 'transparent',
+  transition: 'transform 0.1s',
+}
+
 export default function BottomNav({ current, navigate }: Props) {
   return (
     <nav
       style={{
         background: '#2C1F16',
+        flexShrink: 0,
         paddingTop: '8px',
-        // BottomNav owns the bottom safe-area inset (home indicator zone on iPhone)
-        paddingBottom: 'calc(10px + env(safe-area-inset-bottom, 0px))',
+        // Bottom safe area — uses a minimum so it's never 0px on first frame
+        // Bottom safe area: max() ensures the padding never grows post-render.
+        // The floor (32px) covers all iPhones with home indicators (20px SE, 34px X+).
+        // Without this, env() can resolve from 0→34px after first paint, causing the
+        // nav to grow and a visible layout shift until the user scrolls.
+        paddingBottom: 'max(calc(8px + env(safe-area-inset-bottom, 8px)), 32px)',
         borderTop: '1px solid rgba(200,169,106,0.2)',
         boxShadow: '0 -4px 20px rgba(0,0,0,0.25)',
         display: 'flex',
@@ -93,9 +114,10 @@ export default function BottomNav({ current, navigate }: Props) {
           <button
             key={tab.key}
             onClick={() => navigate(tab.key)}
-            className="flex flex-col items-center gap-[5px] px-4 transition-all active:scale-90"
-            style={{ paddingTop: 4 }}
+            style={tabBtnStyle}
+            className="active:scale-90"
           >
+            {/* Active indicator — animated underline */}
             <div
               style={{
                 width: active ? 20 : 0,
@@ -104,12 +126,16 @@ export default function BottomNav({ current, navigate }: Props) {
                 borderRadius: 99,
                 marginBottom: 4,
                 transition: 'width 0.25s cubic-bezier(.4,0,.2,1)',
+                flexShrink: 0,
               }}
             />
             <TabIcon tabKey={tab.key} active={active} />
             <span
-              className="text-[9.5px] font-semibold tracking-wider uppercase"
               style={{
+                fontSize: 9.5,
+                fontWeight: 600,
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase',
                 color: active ? '#C8A96A' : 'rgba(245,241,232,0.45)',
                 fontFamily: 'Montserrat, sans-serif',
                 transition: 'color 0.2s',

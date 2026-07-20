@@ -4,12 +4,32 @@ interface Props {
   navigate: (s: Screen) => void
 }
 
-export default function SettingsScreen({ navigate: _navigate }: Props) {
+export default function SettingsScreen({ navigate }: Props) {
   return (
     <div className="flex flex-col min-h-full px-5 pt-12 pb-6"
          style={{ background: 'var(--color-ivory)' }}>
-      <h2 className="text-base font-semibold tracking-wide mb-8"
-          style={{ color: 'var(--color-brown)' }}>Settings</h2>
+
+      {/* Back button */}
+      <button
+        onClick={() => navigate('home')}
+        style={{
+          color: '#C8A96A', background: 'none', border: 'none',
+          cursor: 'pointer', padding: 0,
+          fontFamily: 'Montserrat, sans-serif',
+          fontSize: '14px', fontWeight: 500,
+          marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '4px',
+          touchAction: 'manipulation',
+        }}
+      >
+        ← Back
+      </button>
+
+      <h2
+        className="text-base font-semibold tracking-wide mb-6"
+        style={{ color: 'var(--color-brown)' }}
+      >
+        Settings
+      </h2>
 
       <div className="space-y-3">
         {/* Signatory */}

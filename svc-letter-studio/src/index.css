@@ -13,9 +13,10 @@
   --font-brand: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Montserrat', system-ui, sans-serif;
 
-  /* Safe area inset as CSS var for reuse */
+  /* Safe area inset as CSS var for reuse — fallback to assume at least 12px */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-bottom-fixed: max(12px, env(safe-area-inset-bottom, 12px));
 }
 
 * {
@@ -23,19 +24,38 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body, #root {
+html, body {
   height: 100%;
   margin: 0;
   padding: 0;
+  /* Lock height to dvh so the viewport never overflows on iOS PWA */
+  height: -webkit-fill-available;
+}
+
+body {
   background-color: var(--color-ivory);
   font-family: var(--font-body);
   color: var(--color-brown);
   -webkit-text-size-adjust: 100%;
+  /* Prevent pull-to-refresh / overscroll bounce in PWA */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  /* Prevent callout menu on long-press */
+  -webkit-touch-callout: none;
 }
 
-/* Safe area helpers */
+#root {
+  height: 100%;
+  height: -webkit-fill-available;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Safe area helpers — use var(--safe-bottom-fixed) for bottom elements
+   that need a guaranteed minimum even before env() resolves */
 .safe-top    { padding-top: env(safe-area-inset-top, 0px); }
-.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-bottom { padding-bottom: max(8px, env(safe-area-inset-bottom, 8px)); }
 
 /* Prevent iOS auto-zoom on any input/textarea — keep font-size >= 16px */
 input, textarea, select {
@@ -45,3 +65,15 @@ input, textarea, select {
 /* Scrollbar hidden for mobile feel */
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
+
+/* Ensure interactive elements have adequate touch targets on mobile */
+button, a, [role="button"] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Smooth scrolling inside scrollable containers */
+.scrollable {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}

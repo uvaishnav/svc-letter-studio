@@ -34,26 +34,30 @@ export default function App() {
   return (
     <div
       style={{
+        // iOS PWA robust height: chain fallbacks so the viewport always fills
+        // the screen without overflow. -webkit-fill-available covers older iOS;
+        // 100dvh is the modern dynamic viewport height.
+        height: '100%',
+        height: '-webkit-fill-available',
         height: '100dvh',
         background: rootBg,
         display: 'flex',
         flexDirection: 'column',
+        // Safe area top handles status bar — use env() directly, it resolves
+        // correctly on modern iOS PWA from the first frame.
         paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
     >
-      {/* Scrollable screen content.
-          For preview: overflow must be 'auto' on the OUTER page scroll so the
-          tall iframe (1684px) is reachable. The inner wrapper is removed from
-          PreviewScreen so there is only one scroll container.
-          For all other screens: same behaviour as before. */}
+      {/* Scrollable screen content — always flex: 1 to fill remaining space.
+          For preview: the iframe sits at 1684px and the outer scroll container
+          reaches page 2 naturally. */}
       <div
+        className="scrollable"
         style={{
           flex: 1,
           overflowY: 'auto',
           minHeight: 0,
-          // On preview the root div must be able to grow beyond 100dvh so the
-          // scroll container here can actually scroll down to page 2.
-          ...(isPreview ? { height: 'auto' } : {}),
+          WebkitOverflowScrolling: 'touch',
         }}
       >
 
@@ -106,10 +110,12 @@ export default function App() {
 
       </div>
 
-      {/* BottomNav sits outside the scroll area — pinned to bottom */}
+      {/* BottomNav sits OUTSIDE the scroll area — pinned to bottom of flex.
+          Conditional render so Draft/Preview screens get full vertical space. */}
       {!hideNav && (
         <BottomNav current={screen} navigate={navigate} />
       )}
+
     </div>
   )
 }
