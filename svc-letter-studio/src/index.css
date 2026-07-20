@@ -50,8 +50,8 @@ body {
      The JS override eliminates the iOS PWA viewport mismatch that causes
      the bottom nav to float on initial load. */
   height: 100%;
-  height: -webkit-fill-available;
   height: 100dvh;
+  height: -webkit-fill-available;
   margin: 0;
   padding: 0;
   overflow: hidden;

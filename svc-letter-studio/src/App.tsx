@@ -39,9 +39,12 @@ export default function App() {
   return (
     <div
       style={{
-        // Use JS-measured --app-height (set by useViewportHeight hook).
-        // Falls back to 100dvh → 100% if the hook hasn't fired yet.
-        height: 'var(--app-height, 100dvh)',
+        // Height is NOT set here — the CSS cascade in #root handles the
+        // first-paint value (100% → 100dvh → -webkit-fill-available) and
+        // useViewportHeight() takes over after mount by setting
+        // #root.style.height to the exact visualViewport pixel value.
+        // This avoids inline overriding the CSS -webkit-fill-available
+        // fallback that's critical for correct iOS PWA sizing.
         background: rootBg,
         display: 'flex',
         flexDirection: 'column',
