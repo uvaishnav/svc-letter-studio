@@ -92,15 +92,12 @@ export default function BottomNav({ current, navigate }: Props) {
   return (
     <nav
       style={{
-        background: '#2C1F16',
+        // NO position:fixed — let flex layout handle positioning
+        // This prevents the extra dark space below the nav on iOS PWA
         flexShrink: 0,
+        background: '#2C1F16',
         paddingTop: '8px',
-        // Bottom safe area — uses a minimum so it's never 0px on first frame
-        // Bottom safe area: max() ensures the padding never grows post-render.
-        // The floor (32px) covers all iPhones with home indicators (20px SE, 34px X+).
-        // Without this, env() can resolve from 0→34px after first paint, causing the
-        // nav to grow and a visible layout shift until the user scrolls.
-        paddingBottom: 'max(calc(8px + env(safe-area-inset-bottom, 8px)), 32px)',
+        paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))',
         borderTop: '1px solid rgba(200,169,106,0.2)',
         boxShadow: '0 -4px 20px rgba(0,0,0,0.25)',
         display: 'flex',

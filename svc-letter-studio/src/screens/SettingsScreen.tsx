@@ -85,8 +85,6 @@ export default function SettingsScreen({ navigate }: Props) {
     settings,
     updateSignatory,
     setWatermarkEnabled,
-    setGeminiApiKey,
-    setGroqApiKey,
     setPaperSize,
     setMarginMm,
     resetSettings,
@@ -94,9 +92,6 @@ export default function SettingsScreen({ navigate }: Props) {
 
   const [signName, setSignName] = useState(settings.signatory.name)
   const [signDesig, setSignDesig] = useState(settings.signatory.designation)
-  const [geminiKey, setGeminiKey] = useState(settings.geminiApiKey)
-  const [groqKey, setGroqKey] = useState(settings.groqApiKey)
-  const [showKeys, setShowKeys] = useState(false)
   const [savedToast, setSavedToast] = useState<string | null>(null)
 
   function showToast(msg: string) {
@@ -110,16 +105,6 @@ export default function SettingsScreen({ navigate }: Props) {
       designation: signDesig.trim() || settings.signatory.designation,
     })
     showToast('Signatory saved')
-  }
-
-  function handleSaveGemini() {
-    setGeminiApiKey(geminiKey.trim())
-    showToast('API key saved')
-  }
-
-  function handleSaveGroq() {
-    setGroqApiKey(groqKey.trim())
-    showToast('API key saved')
   }
 
   return (
@@ -351,119 +336,13 @@ export default function SettingsScreen({ navigate }: Props) {
           />
         </div>
 
-        {/* 4. API Keys */}
-        <div style={sectionCard}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <p style={{ ...sectionLabel, marginBottom: 0 }}>API Keys</p>
-            <button
-              onClick={() => setShowKeys(!showKeys)}
-              style={{
-                background: 'none', border: 'none',
-                fontFamily: 'Montserrat, sans-serif',
-                fontSize: '11px', fontWeight: 700, color: '#C8A96A',
-                cursor: 'pointer', textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-                touchAction: 'manipulation',
-              }}
-            >
-              {showKeys ? 'Hide' : 'Show'}
-            </button>
-          </div>
-
-          <p style={{
-            fontFamily: 'Montserrat, sans-serif',
-            fontSize: '11px', color: '#A0978B',
-            marginTop: 0, marginBottom: 12, lineHeight: 1.5,
-          }}>
-            Keys are stored on your device. Gemini is used by default; Groq is the fallback.
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {/* Gemini */}
-            <div>
-              <label style={{
-                fontFamily: 'Montserrat, sans-serif',
-                fontSize: '11px', fontWeight: 600,
-                color: '#8B6E5A', display: 'block', marginBottom: 4,
-              }}>
-                Gemini API Key
-              </label>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <input
-                  type={showKeys ? 'text' : 'password'}
-                  value={geminiKey}
-                  onChange={e => setGeminiKey(e.target.value)}
-                  onBlur={handleSaveGemini}
-                  style={{ ...inputStyle, flex: 1 }}
-                  placeholder="AIza..."
-                />
-                <button
-                  onClick={handleSaveGemini}
-                  style={{
-                    padding: '7px 12px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: '#C8A96A',
-                    color: '#fff',
-                    fontFamily: 'Montserrat, sans-serif',
-                    fontSize: '12px', fontWeight: 700,
-                    cursor: 'pointer', whiteSpace: 'nowrap',
-                    touchAction: 'manipulation',
-                  }}
-                >
-                  Save
-                </button>
-              </div>
-            </div>
-
-            {/* Groq */}
-            <div>
-              <label style={{
-                fontFamily: 'Montserrat, sans-serif',
-                fontSize: '11px', fontWeight: 600,
-                color: '#8B6E5A', display: 'block', marginBottom: 4,
-              }}>
-                Groq API Key
-              </label>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <input
-                  type={showKeys ? 'text' : 'password'}
-                  value={groqKey}
-                  onChange={e => setGroqKey(e.target.value)}
-                  onBlur={handleSaveGroq}
-                  style={{ ...inputStyle, flex: 1 }}
-                  placeholder="gsk_..."
-                />
-                <button
-                  onClick={handleSaveGroq}
-                  style={{
-                    padding: '7px 12px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: '#C8A96A',
-                    color: '#fff',
-                    fontFamily: 'Montserrat, sans-serif',
-                    fontSize: '12px', fontWeight: 700,
-                    cursor: 'pointer', whiteSpace: 'nowrap',
-                    touchAction: 'manipulation',
-                  }}
-                >
-                  Save
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 5. Reset */}
+        {/* 4. Reset */}
         <div style={{ textAlign: 'center', paddingTop: 8 }}>
           <button
             onClick={() => {
               resetSettings()
               setSignName(DEFAULT_SIGNATORY.name)
               setSignDesig(DEFAULT_SIGNATORY.designation)
-              setGeminiKey('')
-              setGroqKey('')
               showToast('Settings reset to defaults')
             }}
             style={{

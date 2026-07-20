@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useViewportHeight } from './hooks/useViewportHeight'
 import BottomNav from './components/ui/BottomNav'
 import HomeScreen from './screens/HomeScreen'
 import IntakeScreen from './screens/IntakeScreen'
@@ -12,6 +13,10 @@ import { useSessionStore } from './store/sessionStore'
 export type Screen = 'home' | 'intake' | 'upload' | 'blank' | 'draft' | 'preview' | 'settings'
 
 export default function App() {
+  // Measure the real iOS PWA viewport height via visualViewport API
+  // and push --app-height / --safe-top / --safe-bottom CSS variables.
+  useViewportHeight()
+
   const [screen, setScreen] = useState<Screen>('home')
 
   const {
@@ -34,17 +39,18 @@ export default function App() {
   return (
     <div
       style={{
-        // Height is handled by CSS cascade in index.css (#root) —
-        // -webkit-fill-available beats 100dvh on Safari for PWA.
+        // Use JS-measured --app-height (set by useViewportHeight hook).
+        // Falls back to 100dvh → 100% if the hook hasn't fired yet.
+        height: 'var(--app-height, 100dvh)',
         background: rootBg,
         display: 'flex',
         flexDirection: 'column',
-        paddingTop: 'env(safe-area-inset-top, 0px)',
+        paddingTop: 'var(--safe-top, env(safe-area-inset-top, 0px))',
+        overflow: 'hidden',
       }}
     >
-      {/* Scrollable screen content — always flex: 1 to fill remaining space.
-          For preview: the iframe sits at 1684px and the outer scroll container
-          reaches page 2 naturally. */}
+      {/* Scrollable screen content — flex: 1 fills remaining space.
+          NO padding-bottom needed — BottomNav is part of flex flow, not fixed. */}
       <div
         className="scrollable"
         style={{
@@ -54,7 +60,6 @@ export default function App() {
           WebkitOverflowScrolling: 'touch',
         }}
       >
-
         {screen === 'home' && (
           <HomeScreen navigate={navigate} />
         )}
@@ -101,15 +106,12 @@ export default function App() {
         {screen === 'settings' && (
           <SettingsScreen navigate={navigate} />
         )}
-
       </div>
 
-      {/* BottomNav sits OUTSIDE the scroll area — pinned to bottom of flex.
-          Conditional render so Draft/Preview screens get full vertical space. */}
+      {/* BottomNav: part of flex flow (not fixed), so flex layout positions it at the bottom. */}
       {!hideNav && (
         <BottomNav current={screen} navigate={navigate} />
       )}
-
     </div>
   )
 }
